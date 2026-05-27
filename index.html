@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>十二经络路线图教学展示</title>
+    <link rel="stylesheet" href="styles.css?v=20260527-natural-issues" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">东方养正瑜伽 · 经络课堂</p>
+          <h1>十二经络路线图教学展示</h1>
+        </div>
+        <button id="editToggle" class="ghost-button" type="button">编辑数据</button>
+      </header>
+
+      <section class="workspace">
+        <aside class="panel meridian-panel" aria-label="经络选择">
+          <div class="panel-head">
+            <h2>经络选择</h2>
+            <button id="clearSelection" class="icon-text-button" type="button">清空</button>
+          </div>
+          <div id="meridianList" class="meridian-list"></div>
+          <div class="hint-box">
+            <strong>操作</strong>
+            <span>点击经络显示对应素材图；多选时并排对比。拖动平移，按 Ctrl/⌘ 加滚轮缩放。</span>
+          </div>
+        </aside>
+
+        <section class="stage-wrap" aria-label="经络路线图展示">
+          <canvas id="stage" width="1200" height="900"></canvas>
+          <div id="zoomBadge" class="zoom-badge">缩放 100%</div>
+        </section>
+
+        <aside class="panel info-panel">
+          <div class="panel-head">
+            <h2>当前讲解</h2>
+          </div>
+          <div id="activeInfo" class="active-info"></div>
+          <div class="reference-card">
+            <div class="reference-card-head">
+              <span>教材参考</span>
+              <button id="toggleReference" class="icon-text-button" type="button">显示</button>
+            </div>
+            <img id="referenceImage" alt="教材参考页" />
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <section id="editorModal" class="editor-modal" aria-hidden="true">
+      <div class="editor-panel">
+        <header class="editor-header">
+          <div>
+            <p class="eyebrow">后台编辑</p>
+            <h2>经络数据</h2>
+          </div>
+          <button id="closeEditor" class="ghost-button" type="button">返回讲课</button>
+        </header>
+
+        <div class="editor-actions">
+          <button id="exportData" class="primary-button" type="button">导出 JSON</button>
+          <label class="file-button">
+            导入 JSON
+            <input id="importData" type="file" accept="application/json" />
+          </label>
+          <button id="resetData" class="ghost-button" type="button">恢复示例数据</button>
+        </div>
+
+        <div class="editor-grid">
+          <nav id="editorTabs" class="editor-tabs" aria-label="选择经络"></nav>
+          <div class="editor-form">
+            <label>
+              经络名称
+              <input id="editName" type="text" />
+            </label>
+            <label>
+              循行方向
+              <textarea id="editDirection" rows="3"></textarea>
+            </label>
+            <label>
+              备注
+              <textarea id="editNote" rows="3"></textarea>
+            </label>
+            <div class="points-head">
+              <h3>穴位</h3>
+              <button id="addPoint" class="icon-text-button" type="button">新增穴位</button>
+            </div>
+            <div id="pointsEditor" class="points-editor"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="data/meridians.js?v=20260527-symptoms"></script>
+    <script src="app.js?v=20260527-top-align-images"></script>
+  </body>
+</html>
